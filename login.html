@@ -1,306 +1,301 @@
-\<!DOCTYPE html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tofiq Eggs Shop - Login</title>
 
-\<html lang="en">
-\<head>
-&#x20;   \<meta charset="UTF-8">
-&#x20;   \<meta name="viewport" content="width=device-width, initial-scale=1.0">
-&#x20;   \<title>Tofiq Eggs Shop - Login\</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
 
-```
-<style>
-    * {
-        box-sizing: border-box;
-    }
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f1f5ef;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
 
-    body {
-        margin: 0;
-        font-family: Arial, sans-serif;
-        background: #f1f5ef;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        min-height: 100vh;
-    }
+        .login-box {
+            background: white;
+            width: 90%;
+            max-width: 380px;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px #00000015;
+        }
 
-    .login-box {
-        background: white;
-        width: 90%;
-        max-width: 380px;
-        padding: 30px;
-        border-radius: 12px;
-        box-shadow: 0 4px 20px #00000015;
-    }
+        h2 {
+            text-align: center;
+            color: #245c3a;
+        }
 
-    h2 {
-        text-align: center;
-        color: #245c3a;
-    }
+        input {
+            width: 100%;
+            padding: 13px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
 
-    input {
-        width: 100%;
-        padding: 13px;
-        margin: 10px 0;
-        border: 1px solid #ccc;
-        border-radius: 6px;
-    }
+        button {
+            width: 100%;
+            padding: 13px;
+            margin-top: 15px;
+            background: #245c3a;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
 
-    button {
-        width: 100%;
-        padding: 13px;
-        margin-top: 15px;
-        background: #245c3a;
-        color: white;
-        border: none;
-        border-radius: 6px;
-        cursor: pointer;
-    }
+        button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
 
-    button:disabled {
-        opacity: 0.6;
-        cursor: not-allowed;
-    }
+        .switch {
+            text-align: center;
+            margin-top: 18px;
+            font-size: 14px;
+        }
 
-    .switch {
-        text-align: center;
-        margin-top: 18px;
-        font-size: 14px;
-    }
+        .switch a {
+            color: #245c3a;
+            font-weight: bold;
+            cursor: pointer;
+        }
 
-    .switch a {
-        color: #245c3a;
-        font-weight: bold;
-        cursor: pointer;
-    }
+        #message {
+            text-align: center;
+            margin-top: 15px;
+            font-size: 14px;
+            overflow-wrap: anywhere;
+        }
 
-    #message {
-        text-align: center;
-        margin-top: 15px;
-        font-size: 14px;
-        overflow-wrap: anywhere;
-    }
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
 
-    .hidden {
-        display: none;
-    }
-</style>
-```
+<body>
 
-\</head>
+    <div class="login-box">
 
-\<body>
+        <h2>Tofiq Eggs Shop</h2>
 
-```
-<div class="login-box">
+        <!-- LOGIN FORM -->
+        <div id="loginForm">
 
-    <h2>Tofiq Eggs Shop</h2>
+            <p style="text-align:center;">Login to your account</p>
 
-    <!-- LOGIN FORM -->
-    <div id="loginForm">
+            <input
+                type="email"
+                id="email"
+                placeholder="Enter Email"
+                autocomplete="email"
+            >
 
-        <p style="text-align:center;">Login to your account</p>
+            <input
+                type="password"
+                id="password"
+                placeholder="Enter Password"
+                autocomplete="current-password"
+            >
 
-        <input
-            type="email"
-            id="email"
-            placeholder="Enter Email"
-            autocomplete="email"
-        >
+            <button id="loginBtn">Login</button>
 
-        <input
-            type="password"
-            id="password"
-            placeholder="Enter Password"
-            autocomplete="current-password"
-        >
+            <p class="switch">
+                New user?
+                <a id="showSignup">Create Account</a>
+            </p>
 
-        <button id="loginBtn">Login</button>
+        </div>
 
-        <p class="switch">
-            New user?
-            <a id="showSignup">Create Account</a>
-        </p>
+        <!-- SIGNUP FORM -->
+        <div id="signupForm" class="hidden">
+
+            <p style="text-align:center;">Create Staff Account</p>
+
+            <input
+                type="email"
+                id="signupEmail"
+                placeholder="Enter Email"
+                autocomplete="email"
+            >
+
+            <input
+                type="password"
+                id="signupPassword"
+                placeholder="Create Password"
+                autocomplete="new-password"
+            >
+
+            <input
+                type="password"
+                id="confirmPassword"
+                placeholder="Confirm Password"
+                autocomplete="new-password"
+            >
+
+            <button id="signupBtn">Create Account</button>
+
+            <p class="switch">
+                Already registered?
+                <a id="showLogin">Login</a>
+            </p>
+
+        </div>
+
+        <p id="message"></p>
 
     </div>
 
-    <!-- SIGNUP FORM -->
-    <div id="signupForm" class="hidden">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-config.js"></script>
 
-        <p style="text-align:center;">Create Staff Account</p>
+    <script>
 
-        <input
-            type="email"
-            id="signupEmail"
-            placeholder="Enter Email"
-            autocomplete="email"
-        >
+        const message = document.getElementById("message");
 
-        <input
-            type="password"
-            id="signupPassword"
-            placeholder="Create Password"
-            autocomplete="new-password"
-        >
+        const loginForm = document.getElementById("loginForm");
+        const signupForm = document.getElementById("signupForm");
 
-        <input
-            type="password"
-            id="confirmPassword"
-            placeholder="Confirm Password"
-            autocomplete="new-password"
-        >
+        const loginBtn = document.getElementById("loginBtn");
+        const signupBtn = document.getElementById("signupBtn");
 
-        <button id="signupBtn">Create Account</button>
-
-        <p class="switch">
-            Already registered?
-            <a id="showLogin">Login</a>
-        </p>
-
-    </div>
-
-    <p id="message"></p>
-
-</div>
-
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="supabase-config.js"></script>
-
-<script>
-
-    const message = document.getElementById("message");
-
-    const loginForm = document.getElementById("loginForm");
-    const signupForm = document.getElementById("signupForm");
-
-    const loginBtn = document.getElementById("loginBtn");
-    const signupBtn = document.getElementById("signupBtn");
-
-    function showMessage(text, color = "red") {
-        message.textContent = text;
-        message.style.color = color;
-    }
-
-    // SWITCH TO SIGNUP
-    document.getElementById("showSignup").addEventListener("click", () => {
-
-        loginForm.classList.add("hidden");
-        signupForm.classList.remove("hidden");
-
-        message.textContent = "";
-
-    });
-
-    // SWITCH TO LOGIN
-    document.getElementById("showLogin").addEventListener("click", () => {
-
-        signupForm.classList.add("hidden");
-        loginForm.classList.remove("hidden");
-
-        message.textContent = "";
-
-    });
-
-    // LOGIN
-    loginBtn.addEventListener("click", async function () {
-
-        const email = document.getElementById("email").value.trim();
-        const password = document.getElementById("password").value;
-
-        if (!email || !password) {
-            showMessage("Please enter email and password.");
-            return;
+        function showMessage(text, color = "red") {
+            message.textContent = text;
+            message.style.color = color;
         }
 
-        loginBtn.disabled = true;
-        showMessage("Logging in...", "#245c3a");
+        // SWITCH TO SIGNUP
+        document.getElementById("showSignup").addEventListener("click", () => {
 
-        try {
+            loginForm.classList.add("hidden");
+            signupForm.classList.remove("hidden");
 
-            const { data, error } =
-                await supabaseClient.auth.signInWithPassword({
-                    email,
-                    password
-                });
+            message.textContent = "";
 
-            if (error) throw error;
+        });
 
-            showMessage("Login successful!", "green");
+        // SWITCH TO LOGIN
+        document.getElementById("showLogin").addEventListener("click", () => {
 
-            console.log("Logged in user:", data.user.id);
+            signupForm.classList.add("hidden");
+            loginForm.classList.remove("hidden");
 
-            window.location.href = "index.html";
+            message.textContent = "";
 
-        } catch (error) {
+        });
 
-            showMessage(error.message);
+        // LOGIN
+        loginBtn.addEventListener("click", async function () {
 
-        } finally {
+            const email = document.getElementById("email").value.trim();
+            const password = document.getElementById("password").value;
 
-            loginBtn.disabled = false;
-
-        }
-
-    });
-
-    // SIGNUP
-    signupBtn.addEventListener("click", async function () {
-
-        const email = document.getElementById("signupEmail").value.trim();
-        const password = document.getElementById("signupPassword").value;
-        const confirmPassword = document.getElementById("confirmPassword").value;
-
-        if (!email || !password || !confirmPassword) {
-            showMessage("Please fill all fields.");
-            return;
-        }
-
-        if (password.length < 6) {
-            showMessage("Password must be at least 6 characters.");
-            return;
-        }
-
-        if (password !== confirmPassword) {
-            showMessage("Passwords do not match.");
-            return;
-        }
-
-        signupBtn.disabled = true;
-        showMessage("Creating account...", "#245c3a");
-
-        try {
-
-            const { data, error } =
-                await supabaseClient.auth.signUp({
-                    email,
-                    password
-                });
-
-            if (error) throw error;
-
-            // Sign out if Supabase automatically created a session.
-            if (data.session) {
-                await supabaseClient.auth.signOut();
+            if (!email || !password) {
+                showMessage("Please enter email and password.");
+                return;
             }
 
-            showMessage(
-                "Account created! Verify your email if required. Ask Admin to add you as Staff before logging in.",
-                "green"
-            );
+            loginBtn.disabled = true;
+            showMessage("Logging in...", "#245c3a");
 
-            signupForm.reset?.();
+            try {
 
-        } catch (error) {
+                const { data, error } =
+                    await supabaseClient.auth.signInWithPassword({
+                        email,
+                        password
+                    });
 
-            showMessage(error.message);
+                if (error) throw error;
 
-        } finally {
+                showMessage("Login successful!", "green");
 
-            signupBtn.disabled = false;
+                console.log("Logged in user:", data.user.id);
 
-        }
+                window.location.href = "index.html";
 
-    });
+            } catch (error) {
 
-</script>
-```
+                showMessage(error.message);
 
-\</body> \</html>
+            } finally {
+
+                loginBtn.disabled = false;
+
+            }
+
+        });
+
+        // SIGNUP
+        signupBtn.addEventListener("click", async function () {
+
+            const email = document.getElementById("signupEmail").value.trim();
+            const password = document.getElementById("signupPassword").value;
+            const confirmPassword = document.getElementById("confirmPassword").value;
+
+            if (!email || !password || !confirmPassword) {
+                showMessage("Please fill all fields.");
+                return;
+            }
+
+            if (password.length < 6) {
+                showMessage("Password must be at least 6 characters.");
+                return;
+            }
+
+            if (password !== confirmPassword) {
+                showMessage("Passwords do not match.");
+                return;
+            }
+
+            signupBtn.disabled = true;
+            showMessage("Creating account...", "#245c3a");
+
+            try {
+
+                const { data, error } =
+                    await supabaseClient.auth.signUp({
+                        email,
+                        password
+                    });
+
+                if (error) throw error;
+
+                // Sign out if Supabase automatically created a session.
+                if (data.session) {
+                    await supabaseClient.auth.signOut();
+                }
+
+                showMessage(
+                    "Account created! Verify your email if required. Ask Admin to add you as Staff before logging in.",
+                    "green"
+                );
+
+                signupForm.reset?.();
+
+            } catch (error) {
+
+                showMessage(error.message);
+
+            } finally {
+
+                signupBtn.disabled = false;
+
+            }
+
+        });
+
+    </script>
+
+</body>
+</html>
