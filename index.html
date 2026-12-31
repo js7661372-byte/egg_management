@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eggs Details | Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- INTRO -->
+    <div class="intro">
+        <div>🥚</div>
+        <span>EGGS DETAILS</span>
+    </div>
+
+    <!-- HEADER -->
+    <header class="header">
+        <a class="logo" href="index.html">🥚 EGGS DETAILS</a>
+
+        <nav>
+            <a class="active" href="index.html">HOME</a>
+            <a href="records.html">RECORDS</a>
+        </nav>
+    </header>
+
+    <main class="container">
+
+        <!-- PAGE TITLE -->
+        <div class="page-title">
+            <div>
+                <h1>Dashboard</h1>
+                <p>Today's business overview</p>
+            </div>
+
+            <div class="today-pill" id="todayLabel"></div>
+        </div>
+
+
+        <!-- BUSINESS OVERVIEW -->
+        <section class="stats">
+
+            <article class="stat">
+                <span>Today's Purchase</span>
+                <strong id="todayPurchase">₹0.00</strong>
+            </article>
+
+            <article class="stat">
+                <span>Today's Sale Amount</span>
+                <strong id="todaySaleAmount">₹0.00</strong>
+            </article>
+
+            <article class="stat">
+                <span>Cash Collection Today</span>
+                <strong id="cashToday">₹0.00</strong>
+            </article>
+
+            <article class="stat">
+                <span>UPI Collection Today</span>
+                <strong id="upiToday">₹0.00</strong>
+            </article>
+
+            <article class="stat">
+                <span>Pending Udhar</span>
+                <strong id="pendingUdhar">₹0.00</strong>
+            </article>
+
+            <article class="stat">
+                <span>Remaining Purchase Value</span>
+                <strong id="remainingValue">₹0.00</strong>
+            </article>
+
+        </section>
+
+
+        <!-- GODOWN AND SHOP STOCK SUMMARY -->
+        <section class="panel">
+
+            <div class="section-head">
+                <div>
+                    <h2>📦 Stock Location Overview</h2>
+                    <p>Current available stock at both locations</p>
+                </div>
+            </div>
+
+            <div class="stats">
+
+                <!-- GODOWN SUMMARY -->
+                <article class="stat">
+                    <span>🏬 Godown - Full Trays</span>
+                    <strong id="godownTrays">0</strong>
+                    <small>Full trays</small>
+                </article>
+
+                <article class="stat">
+                    <span>Godown - Loose Eggs</span>
+                    <strong id="godownPieces">0</strong>
+                    <small>Pieces</small>
+                </article>
+
+                <article class="stat">
+                    <span>Godown - Total Eggs</span>
+                    <strong id="godownTotal">0</strong>
+                    <small>Total available eggs</small>
+                </article>
+
+
+                <!-- SHOP SUMMARY -->
+                <article class="stat">
+                    <span>🏪 Shop - Full Trays</span>
+                    <strong id="shopTrays">0</strong>
+                    <small>Full trays</small>
+                </article>
+
+                <article class="stat">
+                    <span>Shop - Loose Eggs</span>
+                    <strong id="shopPieces">0</strong>
+                    <small>Pieces</small>
+                </article>
+
+                <article class="stat">
+                    <span>Shop - Total Eggs</span>
+                    <strong id="shopTotal">0</strong>
+                    <small>Total available eggs</small>
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- QUICK ACTIONS -->
+        <section class="panel">
+
+            <div class="section-head">
+                <div>
+                    <h2>Quick Actions</h2>
+                    <p>Manage purchases, sales and stock</p>
+                </div>
+            </div>
+
+            <div class="actions">
+
+                <button class="..." data-modal="stock" onclick="openModal('stock')">
+                    <b>📦</b>
+                    <strong>Purchase Stock</strong>
+                    <small>Add new purchase to Godown</small>
+                </button>
+
+                <button class="action-card" data-modal="sale" onclick="openModal('sale')">
+                    <b>🥚</b>
+                    <strong>Add Sale</strong>
+                    <small>Sell eggs from Shop Stock</small>
+                </button>
+                </button>
+
+                <button class="action-card" data-modal="udhar" onclick="openModal('udhar')">
+                    <b>🧾</b>
+                    <strong>Add Udhar</strong>
+                    <small>Record customer credit sale</small>
+                </button>
+
+                <button class="action-card" data-modal="out" onclick="openModal('out')">
+                    <b>↘️</b>
+                    <strong>Stock Out</strong>
+                    <small>Damaged eggs or personal use</small>
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- GODOWN STOCK DETAILS -->
+        <section class="panel">
+
+            <div class="section-head">
+                <div>
+                    <h2>🏬 Godown Stock Details</h2>
+                    <p>Purchases currently available in Godown</p>
+                </div>
+            </div>
+
+            <div class="table-wrap">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Purchase Date</th>
+                            <th>Supplier</th>
+                            <th>Available Trays</th>
+                            <th>Loose Eggs</th>
+                            <th>Total Eggs</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="godownStockBody">
+
+                        <tr>
+                            <td colspan="6">Loading Godown Stock...</td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <div id="godownStockEmpty" class="empty hidden">
+                No stock available in Godown.
+            </div>
+
+        </section>
+
+
+        <!-- TRANSFER GODOWN TO SHOP -->
+        <section class="panel">
+
+            <div class="section-head">
+                <div>
+                    <h2>↔️ Transfer Godown → Shop</h2>
+                    <p>Move full trays from Godown to Shop</p>
+                </div>
+            </div>
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label>Tray Quantity</label>
+
+                    <input type="number" id="transferQuantity" min="1" step="1" placeholder="Enter tray quantity">
+                </div>
+
+                <div class="form-group">
+                    <label>Note (Optional)</label>
+
+                    <input type="text" id="transferNote" placeholder="Transfer details">
+                </div>
+
+                <div class="form-group full">
+
+                    <button type="button" class="submit" id="transferBtn">
+
+                        TRANSFER STOCK
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- SHOP STOCK DETAILS -->
+        <section class="panel">
+
+            <div class="section-head">
+                <div>
+                    <h2>🏪 Shop Stock Details</h2>
+                    <p>Stock currently available for selling</p>
+                </div>
+            </div>
+
+            <div class="table-wrap">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Stock Date</th>
+                            <th>Available Trays</th>
+                            <th>Loose Eggs</th>
+                            <th>Total Eggs</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="shopStockBody">
+
+                        <tr>
+                            <td colspan="5">Loading Shop Stock...</td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <div id="shopStockEmpty" class="empty hidden">
+                No stock available in Shop.
+            </div>
+
+        </section>
+
+
+        <!-- TODAY'S ACTIVITY -->
+        <section class="panel">
+
+            <div class="section-head">
+
+                <div>
+                    <h2>Today's Activity</h2>
+                    <p>Only today's entries are shown here.</p>
+                </div>
+
+                <a class="text-link" href="records.html">
+                    View all records →
+                </a>
+
+            </div>
+
+            <div class="table-wrap">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Time</th>
+                            <th>Type</th>
+                            <th>Details</th>
+                            <th>Amount</th>
+                            <th>Mode / Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="todayActivity"></tbody>
+
+                </table>
+
+            </div>
+
+            <div id="todayEmpty" class="empty hidden">
+                No activity recorded today.
+            </div>
+
+        </section>
+
+
+        <!-- NOTE -->
+        <p class="note">
+            Business data is connected to Supabase.
+        </p>
+
+    </main>
+
+
+    <!-- MODAL ROOT -->
+    <div id="modalRoot"></div>
+
+
+    <!-- SUPABASE LIBRARY -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <!-- SUPABASE CONFIG -->
+    <script src="supabase-config.js"></script>
+
+    <!-- HOME JAVASCRIPT -->
+    <script src="home.js"></script>
+
+</body>
+
+</html>

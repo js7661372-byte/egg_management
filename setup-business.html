@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Setup Business</title>
+</head>
+<body>
+
+    <h2>Tofiq Eggs Shop</h2>
+    <p>Create your business account</p>
+
+    <button id="createBtn">Create Business</button>
+
+    <p id="message"></p>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-config.js"></script>
+
+    <script>
+        const button = document.getElementById("createBtn");
+        const message = document.getElementById("message");
+
+        button.addEventListener("click", async () => {
+
+            button.disabled = true;
+            message.textContent = "Creating business...";
+
+            const { data: userData, error: userError } =
+                await supabaseClient.auth.getUser();
+
+            if (userError || !userData.user) {
+                message.textContent = "Please login first.";
+                button.disabled = false;
+                return;
+            }
+
+            const { data, error } = await supabaseClient.rpc(
+                "create_business",
+                {
+                    p_name: "Tofiq Eggs Shop"
+                }
+            );
+
+            button.disabled = false;
+
+            if (error) {
+                message.textContent = error.message;
+                return;
+            }
+
+            message.textContent = "Business created successfully!";
+            console.log("Business ID:", data);
+        });
+    </script>
+
+</body>
+</html>
